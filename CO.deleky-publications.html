@@ -2469,13 +2469,7 @@ let _currentArt = 0;
 let _artIds = [];
 
 function openReader(artId) {
-  const art = _ARTS.find(a => a.id === artId) || _ARTS[0];
-  _currentArt = _ARTS.indexOf(art);
-  _artIds = _ARTS.map((a, i) => i);
-  renderReader(art);
-  document.getElementById('art-reader').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  window.scrollTo(0,0);
+  window.location.href = 'CO.deleky-article.html?id=' + artId;
 }
 
 function renderReader(art) {
