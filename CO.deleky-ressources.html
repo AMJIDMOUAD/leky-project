@@ -949,43 +949,43 @@ body.dlk-popup-open { overflow: hidden; }
 
     <!-- MENU PRINCIPAL -->
     <ul class="nav-menu" id="nav-menu">
-      <li><a href="CO.deleky-home.html" onclick="closeNav()">Accueil</a></li>
-      <li><a href="CO_deleky-cabinet-v2.html" onclick="closeNav()">Le Cabinet</a></li>
-      <li><a href="CO.deleky-missions.html" onclick="closeNav()">Missions</a></li>
+      <li><a href="CO.deleky-home.html" data-fr="Accueil" data-en="Home" onclick="closeNav()">Accueil</a></li>
+      <li><a href="CO_deleky-cabinet-v2.html" data-fr="Le Cabinet" data-en="Our Firm" onclick="closeNav()">Le Cabinet</a></li>
+      <li><a href="CO.deleky-missions.html" data-fr="Missions" data-en="Services" onclick="closeNav()">Missions</a></li>
       <li class="has-drop">
-        <a href="#" style="color:var(--blue);font-weight:700">Ressources</a>
+        <a href="CO.deleky-ressources.html#res-docs" data-fr="Ressources" data-en="Resources" style="color:var(--blue);font-weight:700">Ressources</a>
         <div class="drop">
-          <a href="CO.deleky-ressources.html" onclick="closeNav()">
+          <a href="CO.deleky-ressources.html#res-docs" onclick="closeNav()">
             <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
             Documents Utiles
           </a>
-          <a href="CO.deleky-ressources.html" onclick="closeNav()">
+          <a href="CO.deleky-ressources.html#res-calc" onclick="closeNav()">
             <div class="drop-icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg></div>
             Calculateurs
           </a>
           <div style="height:1px;background:var(--gray-200);margin:4px 8px"></div>
-          <a href="CO.deleky-ressources.html" onclick="closeNav()">
+          <a href="CO.deleky-ressources.html#res-calc" onclick="closeNav()">
             <div class="drop-icon" style="background:var(--blue)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></div>
             <div>
               <div style="font-weight:700;font-size:13px;color:var(--blue)">CI Payroll Simulation</div>
               <div style="font-size:11px;color:var(--gray-400)">Calculateur gratuit</div>
             </div>
           </a>
-          <a href="CO.deleky-ressources.html" onclick="closeNav()">
+          <a href="CO.deleky-ressources.html#res-calc" onclick="closeNav()">
             <div class="drop-icon" style="background:var(--blue)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div>
               <div style="font-weight:700;font-size:13px;color:var(--blue)">Home Loan Calculator</div>
               <div style="font-size:11px;color:var(--gray-400)">Calculateur gratuit</div>
             </div>
           </a>
-          <a href="CO.deleky-ressources.html" onclick="closeNav()">
+          <a href="CO.deleky-ressources.html#res-part" onclick="closeNav()">
             <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
             Partenariat
           </a>
         </div>
       </li>
       <li class="has-drop">
-        <a href="#">Publications</a>
+        <a href="CO.deleky-publications.html" data-fr="Publications" data-en="Publications">Publications</a>
         <div class="drop">
           <a href="CO.deleky-publications.html" onclick="closeNav()">
             <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v2"/></svg></div>
@@ -997,8 +997,8 @@ body.dlk-popup-open { overflow: hidden; }
           </a>
         </div>
       </li>
-      <li><a href="CO.deleky-joinus.html" onclick="closeNav()">Nous Rejoindre</a></li>
-      <li><a href="CO.deleky-contact.html" onclick="closeNav()">Contact</a></li>
+      <li><a href="CO.deleky-joinus.html" data-fr="Nous Rejoindre" data-en="Join Us" onclick="closeNav()">Nous Rejoindre</a></li>
+      <li><a href="CO.deleky-contact.html" data-fr="Contact" data-en="Contact" onclick="closeNav()">Contact</a></li>
     </ul>
 
     <!-- DROITE : TEL + LANG + LOGIN + CTA -->
@@ -1103,15 +1103,15 @@ body.dlk-popup-open { overflow: hidden; }
 <!-- SUB-NAV -->
 <div class="res-subnav">
   <div class="res-subnav-inner">
-    <div class="res-tab active" onclick="showResTab('docs',this)">
+    <div class="res-tab active" data-tab="docs" data-fr="Documents & Modèles" data-en="Documents & Templates" onclick="showResTab('docs',this)">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       Documents &amp; Modèles
     </div>
-    <div class="res-tab" onclick="showResTab('calc',this)">
+    <div class="res-tab" data-tab="calc" data-fr="Simulation & Analyse" data-en="Simulation & Analysis" onclick="showResTab('calc',this)">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
       Simulation &amp; Analyse
     </div>
-    <div class="res-tab" onclick="showResTab('part',this)">
+    <div class="res-tab" data-tab="part" data-fr="Opportunités & Collaboration" data-en="Opportunities & Partnership" onclick="showResTab('part',this)">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       Opportunités &amp; Collaboration
     </div>
@@ -2071,7 +2071,36 @@ body.dlk-popup-open { overflow: hidden; }
 /* ── NAV ── */
 function toggleNav(){document.getElementById('nav-menu').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');}
 function closeNav(){document.getElementById('nav-menu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');}
-function switchLang(l,b){document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function switchLang(l,b){
+  document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));
+  if(b) b.classList.add('active');
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr][data-en]').forEach(el=>{
+    const value = l === 'en' ? el.dataset.en : el.dataset.fr;
+    if(el.tagName==='INPUT' || el.tagName==='TEXTAREA' || el.tagName==='BUTTON') {
+      el.value = value;
+    } else {
+      el.textContent = value;
+    }
+  });
+  localStorage.setItem('dlkLanguage', l);
+}
+function applyLangFromStorage(){
+  const lang = localStorage.getItem('dlkLanguage') || 'fr';
+  const btn = document.querySelector(`.lang-btn[onclick="switchLang('${lang}',this)"]`) || document.querySelector('.lang-btn');
+  switchLang(lang, btn);
+}
+function openResTabFromHash(){
+  const hash = window.location.hash.replace('#','');
+  if(!hash) return;
+  const valid = ['res-docs','res-calc','res-part'];
+  if(!valid.includes(hash)) return;
+  const tabKey = hash.replace('res-','');
+  const tab = document.querySelector(`.res-tab[data-tab="${tabKey}"]`);
+  if(tab) showResTab(tabKey, tab);
+}
+document.addEventListener('DOMContentLoaded', ()=>{ applyLangFromStorage(); openResTabFromHash(); });
+window.addEventListener('hashchange', openResTabFromHash);
 
 /* ── SUB-TABS ── */
 function showResTab(id, el) {
