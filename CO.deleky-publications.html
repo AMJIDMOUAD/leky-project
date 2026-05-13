@@ -622,73 +622,6 @@ footer{background:var(--gray-800);color:rgba(255,255,255,.6)}
 }
 
 
-/* ── ARTICLE READER ─────────────────────────────────── */
-.art-reader-overlay{position:fixed;inset:0;background:rgba(10,22,40,.65);
-  z-index:9000;display:none;align-items:flex-start;justify-content:center;
-  padding:24px 16px;overflow-y:auto;backdrop-filter:blur(4px)}
-.art-reader-overlay.open{display:flex}
-.art-reader-modal{background:#fff;border-radius:var(--r-xl);max-width:820px;
-  width:100%;margin:auto;overflow:hidden;position:relative;
-  animation:readerIn .3s ease}
-@keyframes readerIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.art-reader-close{position:absolute;top:16px;right:16px;width:36px;height:36px;
-  background:rgba(255,255,255,.9);border:none;border-radius:50%;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;z-index:10;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);transition:all .2s}
-.art-reader-close:hover{background:#fff;transform:scale(1.1)}
-.art-reader-close svg{width:16px;height:16px;stroke:var(--gray-600);
-  fill:none;stroke-width:2.5}
-.art-reader-img{height:280px;overflow:hidden;position:relative}
-.art-reader-img img{width:100%;height:100%;object-fit:cover}
-.art-reader-img-overlay{position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 40%,rgba(10,22,40,.7))}
-.art-reader-cat{position:absolute;bottom:20px;left:28px;
-  display:inline-flex;align-items:center;gap:6px;background:var(--blue);
-  color:#fff;font-size:10px;font-weight:700;padding:4px 12px;
-  border-radius:100px;text-transform:uppercase;letter-spacing:.07em}
-.art-reader-body{padding:36px 40px 48px}
-.art-reader-meta{display:flex;align-items:center;gap:16px;font-size:12px;
-  color:var(--gray-400);margin-bottom:20px;flex-wrap:wrap}
-.art-reader-meta svg{width:13px;height:13px;stroke:currentColor;
-  fill:none;stroke-width:2}
-.art-reader-meta span{display:flex;align-items:center;gap:5px}
-.art-reader-title{font-size:clamp(20px,3vw,28px);font-weight:800;
-  color:var(--black);letter-spacing:-.02em;line-height:1.25;margin-bottom:16px}
-.art-reader-intro{font-size:15px;color:var(--gray-600);line-height:1.8;
-  border-left:3px solid var(--blue);padding-left:18px;margin-bottom:28px;
-  font-style:italic}
-.art-reader-section{margin-bottom:24px}
-.art-reader-section h3{font-size:16px;font-weight:800;color:var(--black);
-  margin-bottom:10px;letter-spacing:-.01em}
-.art-reader-section p{font-size:14px;color:var(--gray-600);line-height:1.85}
-.art-reader-divider{border:none;border-top:1px solid var(--gray-100);margin:24px 0}
-.art-reader-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.art-reader-tag{font-size:11px;font-weight:700;padding:4px 12px;
-  background:var(--blue-pale);color:var(--blue);border-radius:100px;
-  text-transform:uppercase;letter-spacing:.05em}
-.art-reader-cta{background:var(--gray-50);border:1.5px solid var(--gray-200);
-  border-radius:var(--r-lg);padding:24px 28px;display:flex;
-  align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  margin-top:32px}
-.art-reader-cta h4{font-size:15px;font-weight:800;color:var(--black);
-  margin-bottom:4px}
-.art-reader-cta p{font-size:13px;color:var(--gray-600)}
-.art-reader-nav{display:flex;gap:10px;padding:20px 28px;
-  border-top:1px solid var(--gray-100);justify-content:space-between}
-.art-reader-nav-btn{display:flex;align-items:center;gap:8px;font-size:13px;
-  font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;
-  font-family:inherit;transition:color .2s}
-.art-reader-nav-btn:hover{color:var(--navy)}
-.art-reader-nav-btn svg{width:16px;height:16px;stroke:currentColor;
-  fill:none;stroke-width:2}
-@media(max-width:768px){
-  .art-reader-overlay{padding:0}
-  .art-reader-modal{border-radius:0;min-height:100vh}
-  .art-reader-body{padding:24px 20px 40px}
-  .art-reader-img{height:200px}
-}
-
-
 /* ════════════════════════════════════════════════
    DELEKY'S POPUP SYSTEM
    Inclusion : ajouter ce bloc dans <head>
@@ -1238,7 +1171,7 @@ body.dlk-popup-open { overflow: hidden; }
           À la Une
         </div>
         <div class="art-featured">
-          <a class="art-feat-card" href="#" onclick="openReader(100);return false">
+          <a class="art-feat-card" href="CO.deleky-article.html?id=100">
       <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=450&fit=crop&q=80" alt="Article à la une" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block">
       <div class="art-feat-overlay"></div>
       <div class="art-feat-body">
@@ -1253,7 +1186,7 @@ body.dlk-popup-open { overflow: hidden; }
         </div>
       </div>
     </a>
-          <a class="art-feat-card" href="#" onclick="openReader(101);return false">
+          <a class="art-feat-card" href="CO.deleky-article.html?id=101">
       <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=450&fit=crop&q=80" alt="Article à la une" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block">
       <div class="art-feat-overlay"></div>
       <div class="art-feat-body">
@@ -2464,78 +2397,13 @@ function filterArt(cat, btn) {
 /* ══════════════════════════════════════════════════
    ARTICLE READER
 ══════════════════════════════════════════════════ */
-const _ARTS = [{"id": 100, "cat": "Fiscalité", "read": "8 min", "date": "15 Jan 2024", "author": "Pôle Fiscal", "title": "Analyse : Réforme ITS 2024 — Ce que Chaque Employeur Doit Appliquer Dès Maintenant", "intro": "Le barème ITS 2024 modifie le calcul de l'impôt sur les traitements et salaires pour toutes les entreprises ivoiriennes. Cette analyse présente les nouvelles tranches, les impacts sur votre masse salariale et les ajustements à mettre en place immédiatement.", "img": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=450&fit=crop&q=80", "tags": ["ITS", "Fiscalité", "Paie", "2024"], "content": [{"h": "Les nouvelles tranches ITS 2024", "p": "Le barème ITS 2024 introduit des modifications dans les tranches d'imposition applicables aux salaires. Les employeurs doivent mettre à jour leurs logiciels de paie et recalculer les bulletins depuis janvier 2024."}, {"h": "Impact sur la masse salariale", "p": "Selon notre analyse, l'impact moyen sur la masse salariale d'une PME est compris entre 2% et 5% selon la structure des rémunérations. Un audit de vos bulletins des 3 derniers mois est recommandé."}, {"h": "Les ajustements à opérer", "p": "Mise à jour du logiciel de paie, recalcul des bulletins depuis janvier, régularisation des éventuels trop-perçus ou trop-payés, et communication auprès des salariés concernés."}, {"h": "Conclusion", "p": "La réforme ITS 2024 nécessite une mise à jour immédiate de vos processus de paie. Notre équipe est disponible pour un audit de conformité de vos bulletins et une mise en conformité dans les meilleurs délais."}]}, {"id": 101, "cat": "Conformité", "read": "12 min", "date": "28 Fév 2024", "author": "Dpt Advisory", "title": "Décryptage : Licences Fintech BCEAO en CI — Étapes, Exigences et Délais Réels", "intro": "L'obtention d'un agrément fintech auprès de la BCEAO requiert une préparation rigoureuse. Ce décryptage détaille les étapes réelles, les documents requis, les pièges à éviter et les délais auxquels vous attendre.", "img": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=450&fit=crop&q=80", "tags": ["BCEAO", "Fintech", "Licence", "EME", "Conformité"], "content": [{"h": "Les types de licences disponibles", "p": "La BCEAO délivre plusieurs types d'agréments pour les acteurs fintech : Établissement de Monnaie Électronique (EME), Système de Financement Décentralisé (SFD), et diverses autorisations pour les activités de paiement."}, {"h": "Les étapes du processus", "p": "Le processus d'agrément comprend 5 étapes : constitution du dossier de demande, dépôt auprès de la BCEAO nationale, instruction par la Direction de la Réglementation, avis du Comité de Politique Monétaire, et notification de la décision."}, {"h": "Les délais réels à anticiper", "p": "Contrairement aux délais officiels de 3 mois, notre expérience terrain montre que le processus complet prend entre 8 et 18 mois selon la qualité du dossier initial et la nature de l'activité."}, {"h": "Les pièges à éviter", "p": "Les dossiers incomplets, les états financiers prévisionnels non conformes aux attentes de la BCEAO, et l'absence de dispositif AML/KYC documenté sont les principales causes de rejet."}]}, {"id": 0, "cat": "Fiscalité", "title": "Analyse : Optimisation Fiscale en CI — 6 Leviers Légaux Souvent Inexploités", "intro": "Une PME ivoirienne bien conseillée peut réduire légalement sa charge fiscale de 15 à 30%. Cet article analyse les 6 leviers les plus efficaces et les conditions pour les activer dans le strict respect de la réglementation.", "author": "Pôle Fiscal", "date": "22 Jan 2024", "read": "10 min", "img": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Fiscalité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Une PME ivoirienne bien conseillée peut réduire légalement sa charge fiscale de 15 à 30%. Cet article analyse les 6 leviers les plus efficaces et les conditions pour les activer dans le strict respect de la réglementation."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Fiscalité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 1, "cat": "Paie & RH", "title": "Guide Pratique : CNPS 2024 — Taux, Plafonds et Obligations pour les Employeurs", "intro": "Les taux CNPS 2024 ont évolué. Une erreur de calcul expose l'entreprise à des redressements. Ce guide pratique détaille les taux, les plafonds et les obligations déclaratives pour éviter toute sanction.", "author": "Pôle Paie", "date": "5 Fév 2024", "read": "7 min", "img": "https://images.unsplash.com/photo-1573167243872-43c6433b9d40?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Paie & RH. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Les taux CNPS 2024 ont évolué. Une erreur de calcul expose l'entreprise à des redressements. Ce guide pratique détaille les taux, les plafonds et les obligations déclaratives pour éviter toute sanction."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Paie & RH", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 2, "cat": "Gestion", "title": "Guide Pratique : Les 7 KPIs Financiers que Tout Dirigeant Doit Suivre Chaque Mois", "intro": "Piloter sans indicateurs clairs, c'est décider sans visibilité. Ce guide présente les 7 KPIs financiers essentiels — avec leur mode de calcul et leur seuil d'alerte — pour prendre des décisions fondées sur des données fiables.", "author": "Equipe Conseil", "date": "14 Fév 2024", "read": "9 min", "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Gestion. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Piloter sans indicateurs clairs, c'est décider sans visibilité. Ce guide présente les 7 KPIs financiers essentiels — avec leur mode de calcul et leur seuil d'alerte — pour prendre des décisions fondées sur des données fiables."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Gestion", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 3, "cat": "Audit", "title": "Décryptage : Contrôle Fiscal DGI — Comment s'y Préparer et Quoi Anticiper", "intro": "Un contrôle fiscal mal anticipé peut coûter cher — redressements, pénalités, intérêts de retard. Ce décryptage, basé sur nos missions terrain, vous explique comment préparer votre dossier et défendre votre position face à la DGI.", "author": "Pôle Audit", "date": "28 Fév 2024", "read": "11 min", "img": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Audit. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Un contrôle fiscal mal anticipé peut coûter cher — redressements, pénalités, intérêts de retard. Ce décryptage, basé sur nos missions terrain, vous explique comment préparer votre dossier et défendre votre position face à la DGI."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Audit", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 4, "cat": "Conformité", "title": "Analyse : AML/LCB-FT en Afrique de l'Ouest — Obligations et Bonnes Pratiques pour Fintechs", "intro": "Les institutions financières et fintechs opérant en Afrique de l'Ouest font face à des exigences AML/LCB-FT croissantes. Cette analyse détaille les obligations réglementaires, les sanctions applicables et les dispositifs à mettre en place.", "author": "Dpt Advisory", "date": "8 Mar 2024", "read": "14 min", "img": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Conformité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Les institutions financières et fintechs opérant en Afrique de l'Ouest font face à des exigences AML/LCB-FT croissantes. Cette analyse détaille les obligations réglementaires, les sanctions applicables et les dispositifs à mettre en place."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Conformité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 5, "cat": "Juridique", "title": "Décryptage : Évolutions OHADA 2024 — Ce qui Change pour les Entreprises de la Zone UEMOA", "intro": "Les dernières évolutions du droit OHADA impactent directement la gouvernance et la structuration des entreprises en zone UEMOA. Ce décryptage identifie les changements concrets et les ajustements à opérer dans votre organisation.", "author": "Pôle Juridique", "date": "20 Mar 2024", "read": "8 min", "img": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Juridique. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Les dernières évolutions du droit OHADA impactent directement la gouvernance et la structuration des entreprises en zone UEMOA. Ce décryptage identifie les changements concrets et les ajustements à opérer dans votre organisation."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Juridique", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 6, "cat": "Gestion", "title": "Guide Pratique : Créer sa SARL en CI — Étapes, Coûts Réels et Délais à Anticiper", "intro": "Créer une SARL sans accompagnement expose à des erreurs coûteuses — statuts inadaptés, régime fiscal sous-optimal, délais imprévus. Ce guide basé sur nos missions présente les étapes réelles, les coûts à anticiper et les pièges à éviter.", "author": "Equipe Deleky's", "date": "5 Avr 2024", "read": "10 min", "img": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Gestion. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Créer une SARL sans accompagnement expose à des erreurs coûteuses — statuts inadaptés, régime fiscal sous-optimal, délais imprévus. Ce guide basé sur nos missions présente les étapes réelles, les coûts à anticiper et les pièges à éviter."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Gestion", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 7, "cat": "Fiscalité", "title": "Guide Pratique : TVA en CI 2024 — Régime, Taux et Obligations Déclaratives", "intro": "Tout ce que vous devez savoir sur la TVA en CI — qui est assujetti, comment déclarer, les exonérations et les erreurs à éviter absolument.", "author": "Pôle Fiscal", "date": "18 Avr 2024", "read": "9 min", "img": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Fiscalité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Tout ce que vous devez savoir sur la TVA en CI — qui est assujetti, comment déclarer, les exonérations et les erreurs à éviter absolument."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Fiscalité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 8, "cat": "Comptabilité", "title": "Guide Pratique : Clôture Comptable Annuelle — Les 12 Points Critiques à Vérifier", "intro": "La clôture comptable annuelle est une étape critique. Une erreur ou un oubli peut entraîner des retraitements coûteux, voire des sanctions fiscales. Cette checklist en 12 points permet de sécuriser votre exercice et produire des états financiers fiables.", "author": "Equipe Compta", "date": "25 Avr 2024", "read": "8 min", "img": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Comptabilité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "La clôture comptable annuelle est une étape critique. Une erreur ou un oubli peut entraîner des retraitements coûteux, voire des sanctions fiscales. Cette checklist en 12 points permet de sécuriser votre exercice et produire des états financiers fiables."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Comptabilité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 9, "cat": "Audit", "title": "Analyse : Due Diligence Financière — 8 Points Critiques Avant Toute Acquisition", "intro": "Toute acquisition sans due diligence structurée expose l'acheteur à des passifs cachés — fiscaux, sociaux, juridiques. Cette analyse présente les 8 axes critiques que nos équipes vérifient systématiquement avant toute recommandation.", "author": "Pôle Audit", "date": "3 Mai 2024", "read": "12 min", "img": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Audit. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Toute acquisition sans due diligence structurée expose l'acheteur à des passifs cachés — fiscaux, sociaux, juridiques. Cette analyse présente les 8 axes critiques que nos équipes vérifient systématiquement avant toute recommandation."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Audit", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 10, "cat": "Paie & RH", "title": "Guide Pratique : ITS 2024 — Nouveau Barème et Impact Concret sur vos Bulletins de Salaire", "intro": "Le nouveau barème ITS 2024 modifie le calcul pour plusieurs tranches de salaires. Ce guide pratique présente les nouvelles tables de calcul, des cas concrets de simulation et les ajustements à opérer sur vos bulletins de paie.", "author": "Pôle Paie", "date": "10 Mai 2024", "read": "7 min", "img": "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Paie & RH. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Le nouveau barème ITS 2024 modifie le calcul pour plusieurs tranches de salaires. Ce guide pratique présente les nouvelles tables de calcul, des cas concrets de simulation et les ajustements à opérer sur vos bulletins de paie."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Paie & RH", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 11, "cat": "Gestion", "title": "Décryptage : Business Plan Bankable — Les 5 Erreurs qui Font Refuser un Dossier de Financement", "intro": "Un dossier de financement refusé coûte du temps et de la crédibilité. Ce décryptage, issu de nos accompagnements terrain, identifie les 5 erreurs qui font systématiquement rejeter un business plan et la façon de les corriger.", "author": "Equipe Conseil", "date": "18 Mai 2024", "read": "11 min", "img": "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Gestion. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Un dossier de financement refusé coûte du temps et de la crédibilité. Ce décryptage, issu de nos accompagnements terrain, identifie les 5 erreurs qui font systématiquement rejeter un business plan et la façon de les corriger."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Gestion", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 12, "cat": "Conformité", "title": "Guide Pratique : KYC/KYB — Comment Structurer un Processus d'Identification Conforme", "intro": "Un processus KYC non structuré expose à des sanctions réglementaires et à des risques de blanchiment. Ce guide pratique présente les éléments d'un dispositif KYC/KYB conforme, basé sur les exigences BCEAO et les standards internationaux.", "author": "Dpt Advisory", "date": "25 Mai 2024", "read": "13 min", "img": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Conformité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Un processus KYC non structuré expose à des sanctions réglementaires et à des risques de blanchiment. Ce guide pratique présente les éléments d'un dispositif KYC/KYB conforme, basé sur les exigences BCEAO et les standards internationaux."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Conformité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 13, "cat": "Fiscalité", "title": "Analyse : Imposition des Dividendes en CI — IRVM, Calcul et Leviers d'Optimisation", "intro": "L'IRVM sur dividendes est souvent mal calculé, exposant l'entreprise à des régularisations. Cette analyse explique le mécanisme de calcul, les cas d'exonération et les stratégies légales pour optimiser la rémunération du capital.", "author": "Pôle Fiscal", "date": "2 Juin 2024", "read": "8 min", "img": "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Fiscalité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "L'IRVM sur dividendes est souvent mal calculé, exposant l'entreprise à des régularisations. Cette analyse explique le mécanisme de calcul, les cas d'exonération et les stratégies légales pour optimiser la rémunération du capital."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Fiscalité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 14, "cat": "Juridique", "title": "Décryptage : Cession de Parts SARL — Procédure Légale, Agrément et Fiscalité", "intro": "La cession de parts sociales sans accompagnement juridique expose à des vices de procédure et à une fiscalité mal anticipée. Ce décryptage clarifie la procédure légale, les clauses d'agrément et l'imposition de la plus-value.", "author": "Pôle Juridique", "date": "10 Juin 2024", "read": "9 min", "img": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Juridique. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "La cession de parts sociales sans accompagnement juridique expose à des vices de procédure et à une fiscalité mal anticipée. Ce décryptage clarifie la procédure légale, les clauses d'agrément et l'imposition de la plus-value."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Juridique", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 15, "cat": "Comptabilité", "title": "Analyse : IFRS vs SYSCOHADA — Différences Clés dans le Traitement des Actifs", "intro": "Les entreprises qui lèvent des fonds ou consolident des comptes à l'international doivent maîtriser les écarts entre SYSCOHADA et IFRS. Cette analyse comparative identifie les différences clés dans le traitement des actifs et leurs implications pratiques.", "author": "Equipe Compta", "date": "18 Juin 2024", "read": "10 min", "img": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Comptabilité. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Les entreprises qui lèvent des fonds ou consolident des comptes à l'international doivent maîtriser les écarts entre SYSCOHADA et IFRS. Cette analyse comparative identifie les différences clés dans le traitement des actifs et leurs implications pratiques."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Comptabilité", "2024", "Deleky's", "Côte d'Ivoire"]}, {"id": 16, "cat": "Gestion", "title": "Analyse : Gestion de Trésorerie — Les 4 Indicateurs qui Sauvent une PME", "intro": "Une PME peut être rentable et faire faillite faute de trésorerie. Cette analyse présente les 4 indicateurs de pilotage de trésorerie que nos experts suivent pour leurs clients — avec les seuils d'alerte et les actions correctives à engager.", "author": "Equipe Conseil", "date": "25 Juin 2024", "read": "8 min", "img": "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=900&h=450&fit=crop&q=80", "content": [{"h": "Contexte et enjeux", "p": "Cet article aborde un sujet fondamental pour les entreprises ivoiriennes opérant dans le domaine Gestion. Comprendre ces enjeux est indispensable pour prendre des décisions de gestion éclairées et rester en conformité avec la réglementation en vigueur."}, {"h": "Ce que dit la réglementation", "p": "Une PME peut être rentable et faire faillite faute de trésorerie. Cette analyse présente les 4 indicateurs de pilotage de trésorerie que nos experts suivent pour leurs clients — avec les seuils d'alerte et les actions correctives à engager."}, {"h": "Recommandations et bonnes pratiques", "p": "Nos experts recommandent d'intégrer ces éléments dans votre gestion quotidienne et de faire réaliser un diagnostic par un professionnel pour identifier les points d'amélioration spécifiques à votre situation. Chaque entreprise est unique et mérite un accompagnement personnalisé."}, {"h": "Conclusion", "p": "La maîtrise de ces sujets est un avantage compétitif réel. Les entreprises bien accompagnées prennent de meilleures décisions, évitent les sanctions et optimisent leurs ressources. N'hésitez pas à solliciter notre équipe pour une analyse de votre situation."}], "tags": ["Gestion", "2024", "Deleky's", "Côte d'Ivoire"]}];
+const _ARTS = [];
 let _currentArt = 0;
 let _artIds = [];
 
 function openReader(artId) {
   window.location.href = 'CO.deleky-article.html?id=' + artId;
 }
-
-function renderReader(art) {
-  // Image
-  const img = document.getElementById('reader-img');
-  if (img) { img.src = art.img || ''; img.alt = art.title; }
-  
-  // Meta
-  const setEl = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
-  setEl('reader-cat',    art.cat);
-  setEl('reader-read',   art.read + ' de lecture');
-  setEl('reader-date',   art.date);
-  setEl('reader-author', art.author);
-  setEl('reader-title',  art.title);
-  setEl('reader-intro',  art.intro);
-  
-  // Content sections
-  const cont = document.getElementById('reader-content');
-  if (cont) {
-    cont.innerHTML = (art.content || []).map(s =>
-      `<div class="art-reader-section">
-        <h3>${s.h}</h3>
-        <p>${s.p}</p>
-      </div>`
-    ).join('<hr class="art-reader-divider">');
-  }
-  
-  // Tags
-  const tags = document.getElementById('reader-tags');
-  if (tags) {
-    tags.innerHTML = (art.tags || []).map(t =>
-      `<span class="art-reader-tag">${t}</span>`
-    ).join('');
-  }
-  
-  // Nav buttons
-  const prev = document.getElementById('reader-prev');
-  const next = document.getElementById('reader-next');
-  if (prev) prev.style.visibility = _currentArt > 0 ? 'visible' : 'hidden';
-  if (next) next.style.visibility = _currentArt < _ARTS.length-1 ? 'visible' : 'hidden';
-  
-  // Scroll to top of modal
-  const modal = document.querySelector('.art-reader-modal');
-  if (modal) modal.scrollTop = 0;
-}
-
-function navigateReader(dir) {
-  const newIdx = _currentArt + dir;
-  if (newIdx < 0 || newIdx >= _ARTS.length) return;
-  _currentArt = newIdx;
-  renderReader(_ARTS[_currentArt]);
-}
-
-function closeReader() {
-  document.getElementById('art-reader').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function closeReaderOnOverlay(e) {
-  if (e.target === document.getElementById('art-reader')) closeReader();
-}
-
-// Keyboard ESC
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeReader();
-});
 
 /* ── TICKER ── */
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -2544,96 +2412,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
 });
 </script>
-
-<!-- ════════════════════════════════════════
-     ARTICLE READER MODAL
-════════════════════════════════════════ -->
-<div class="art-reader-overlay" id="art-reader" onclick="closeReaderOnOverlay(event)">
-  <div class="art-reader-modal">
-    <button class="art-reader-close" onclick="closeReader()">
-      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-
-    <!-- Image -->
-    <div class="art-reader-img" id="reader-img-wrap">
-      <img id="reader-img" src="" alt="">
-      <div class="art-reader-img-overlay"></div>
-      <div class="art-reader-cat" id="reader-cat"></div>
-    </div>
-
-    <!-- Body -->
-    <div class="art-reader-body">
-      <!-- Meta -->
-      <div class="art-reader-meta">
-        <span>
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span id="reader-read"></span>
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-          <span id="reader-date"></span>
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="reader-author"></span>
-        </span>
-      </div>
-
-      <!-- Title -->
-      <h2 class="art-reader-title" id="reader-title"></h2>
-
-      <!-- Intro -->
-      <div class="art-reader-intro" id="reader-intro"></div>
-
-      <!-- Content -->
-      <div id="reader-content"></div>
-
-      <hr class="art-reader-divider">
-
-      <!-- Tags -->
-      <div class="art-reader-tags" id="reader-tags"></div>
-
-      <!-- CTA -->
-      <div class="art-reader-cta">
-        <div>
-          <h4>Ce sujet concerne votre entreprise ?</h4>
-          <p>Nos experts analysent votre situation et vous proposent des recommandations concrètes et actionnables.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0">
-          <button onclick="navigate('contact');closeReader()"
-            style="background:var(--blue);color:#fff;border:none;border-radius:var(--r);
-            padding:10px 18px;font-size:13px;font-weight:700;font-family:inherit;
-            cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .2s"
-            onmouseover="this.style.background='var(--navy)'"
-            onmouseout="this.style.background='var(--blue)'">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            Demander un Diagnostic
-          </button>
-          <button onclick="closeReader()"
-            style="background:#fff;color:var(--gray-600);border:1.5px solid var(--gray-200);
-            border-radius:var(--r);padding:10px 16px;font-size:13px;font-weight:600;
-            font-family:inherit;cursor:pointer;transition:all .2s"
-            onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'"
-            onmouseout="this.style.borderColor='var(--gray-200)';this.style.color='var(--gray-600)'">
-            Continuer la lecture
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Navigation entre articles -->
-    <div class="art-reader-nav">
-      <button class="art-reader-nav-btn" id="reader-prev" onclick="navigateReader(-1)">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Article précédent
-      </button>
-      <button class="art-reader-nav-btn" id="reader-next" onclick="navigateReader(1)">
-        Article suivant
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-  </div>
-</div>
 
 
 <!-- ═══════════════════════════════════════════════════
