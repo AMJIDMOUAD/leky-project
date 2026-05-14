@@ -8,14 +8,14 @@
 @font-face{font-family:'Maiandra GD';src:local('Maiandra GD'),local('MaiandraGD');}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --navy:#1A4A7A; --blue:#1A9EF0; --blue-l:#45B8F5;
+  --navy:#1A4A7A; --blue:#1A9EF0; --blue-l:#45B8F5; --blue-pale:#EBF6FE;
   --white:#fff; --off:#F4F7FB; --line:#DDE6F0;
   --txt:#1A2A3A; --mid:#4A6080; --muted:#8AA0B8;
   --ok:#10B981; --warn:#F59E0B; --err:#EF4444;
   --sidebar:#0F3460; --r:8px; --rl:14px;
   --ff:'Maiandra GD',Georgia,serif;
 }
-body{font-family:var(--ff);background:var(--off);color:var(--txt);
+body{font-family:var(--ff);background:var(--off);color:var(--txt);text-rendering:optimizeLegibility;
   display:flex;min-height:100vh;overflow-x:hidden}
 
 /* SIDEBAR */
@@ -53,6 +53,10 @@ body{font-family:var(--ff);background:var(--off);color:var(--txt);
   position:sticky;top:0;z-index:50}
 .topbar-title{font-size:17px;font-weight:700;color:var(--txt)}
 .topbar-sub{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+.lang-switch{display:flex;align-items:center;gap:6px;margin-left:16px}
+.lang-btn{padding:6px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.lang-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lang-btn:hover{background:rgba(69,184,245,.08)}
 .topbar-btns{display:flex;gap:8px}
 .btn{padding:8px 16px;border-radius:var(--r);font-size:13px;font-weight:600;
   font-family:var(--ff);cursor:pointer;transition:all .2s;border:none;
@@ -67,6 +71,41 @@ body{font-family:var(--ff);background:var(--off);color:var(--txt);
 .btn-del{background:transparent;color:var(--err);border:1px solid var(--err)}
 .btn-del:hover{background:var(--err);color:#fff}
 .btn-sm{padding:5px 10px;font-size:12px}
+.btn-danger{background:transparent;color:var(--err);border:1px solid var(--err);border-radius:var(--r);padding:8px 16px;font-size:13px;font-weight:600;font-family:var(--ff);cursor:pointer;transition:all .2s}
+.btn-danger:hover{background:var(--err);color:#fff}
+
+/* PANEL ALTERNATE CLASSES (resources/cabinet sections) */
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:14px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:8px}
+.panel-title svg{width:15px;height:15px;stroke:var(--blue);fill:none;stroke-width:2}
+.panel-body{padding:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-full{grid-column:1/-1}
+.field-label{font-size:11px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.field-input{padding:9px 13px;border:1px solid var(--line);border-radius:var(--r);font-size:13px;font-family:var(--ff);color:var(--txt);background:#fff;outline:none;transition:border-color .2s;width:100%}
+.field-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,158,240,.08)}
+textarea.field-input{min-height:60px;resize:vertical;line-height:1.6}
+.img-upload{border:2px dashed var(--line);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.img-upload:hover{border-color:var(--blue);background:rgba(26,158,240,.03)}
+.img-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-upload-icon{width:36px;height:36px;background:var(--off);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.img-upload-icon svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2}
+.img-upload-txt{font-size:12px;color:var(--mid)}
+.img-upload-sub{font-size:11px;color:var(--muted)}
+.img-preview{width:100%;max-height:140px;object-fit:cover;border-radius:var(--r);margin-top:10px;display:none}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle{width:40px;height:22px;background:var(--line);border-radius:100px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--blue)}
+.toggle-knob{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle.on .toggle-knob{transform:translateX(18px)}
+.toggle-label{font-size:13px;color:var(--mid)}
+.td-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+.td-status.active{background:#D1FAE5;color:#059669}
+.td-status.draft{background:#FEF3C7;color:#D97706}
+
+/* HAMBURGER */
+.hamb{display:none;width:36px;height:36px;border:none;background:var(--off);border-radius:var(--r);cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px;padding:6px}
+.hamb svg{width:18px;height:18px;stroke:var(--txt);fill:none;stroke-width:2}
 
 /* CONTENT */
 .content{padding:28px;flex:1}
@@ -202,6 +241,16 @@ select.inp{cursor:pointer}
   .stat-row{grid-template-columns:1fr 1fr}
   .fg{grid-template-columns:1fr}
   .fg3{grid-template-columns:1fr 1fr}
+  .hamb{display:flex}
+  .content{padding:16px}
+  .topbar{padding:0 14px}
+  .topbar-sub{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .ph-sub{display:none}
+}
+@media(max-width:480px){
+  .stat-row{grid-template-columns:1fr}
+  .topbar-btns .btn-outline{display:none}
 }
 
 .section-label{font-size:11px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -221,7 +270,7 @@ select.inp{cursor:pointer}
 <!-- SIDEBAR -->
 <aside class="sb" id="sidebar">
   <div class="sb-logo">
-    <img src="data:image/png;base64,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" alt="Deleky's">
+    <img src="logo.jpg" alt="Deleky's">
     <div class="sb-label">Admin<br><span style="opacity:.6;font-size:9px">Interface d'administration</span></div>
   </div>
   <nav class="sb-nav">
@@ -261,12 +310,31 @@ select.inp{cursor:pointer}
     <div class="sb-item" onclick="go('social',this)">
       <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>Réseaux sociaux
     </div>
+    <div class="sb-section">Contenu</div>
+    <div class="sb-item" onclick="go('publications',this)">
+      <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16H4a2 2 0 01-2-2V7m0 15h4"/></svg>Publications
+    </div>
+    <div class="sb-item" onclick="go('reviews',this)">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Témoignages
+    </div>
+    <div class="sb-item" onclick="go('messages',this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages
+    </div>
+    <div class="sb-item" onclick="go('ressources',this)">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>Ressources
+    </div>
   </nav>
   <div class="sb-foot">
     <div class="sb-user">
       <div class="sb-av">AD</div>
       <div><div class="sb-uname">Administrateur</div><div class="sb-urole">Deleky's SARL</div></div>
     </div>
+    <button onclick="doLogout()" style="margin-top:8px;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);border-radius:var(--r);padding:8px;font-size:12px;font-weight:600;font-family:var(--ff);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px"
+      onmouseover="this.style.background='rgba(239,68,68,.15)';this.style.color='#EF4444';this.style.borderColor='rgba(239,68,68,.3)'"
+      onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.color='rgba(255,255,255,.5)';this.style.borderColor='rgba(255,255,255,.1)'">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Déconnexion
+    </button>
   </div>
 </aside>
 
@@ -274,8 +342,15 @@ select.inp{cursor:pointer}
 <div class="main">
   <header class="topbar">
     <div style="display:flex;align-items:center">
+      <button class="hamb" id="hambBtn" onclick="toggleSidebar()" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <span class="topbar-title" id="page-title">Accueil</span>
       <span class="topbar-sub" id="page-sub">Vue d'ensemble</span>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLang('fr', this)">FR</button>
+        <button class="lang-btn" onclick="switchLang('en', this)">EN</button>
+      </div>
     </div>
     <div class="topbar-btns">
       <button class="btn btn-outline" onclick="previewSite()">
@@ -291,11 +366,11 @@ select.inp{cursor:pointer}
 
 <!-- ════ DASHBOARD ════════════════════════════════════════════════════ -->
 <div class="page" id="p-dashboard">
-  <div class="stat-row">
-    <div class="stat-card"><div class="sc-label">Pages construites</div><div class="sc-val">3</div><div class="sc-sub">sur 8 prévues</div></div>
-    <div class="stat-card"><div class="sc-label">Sections modifiables</div><div class="sc-val">12</div><div class="sc-sub">Textes, photos, contacts</div></div>
-    <div class="stat-card"><div class="sc-label">Statut</div><div class="sc-val" style="font-size:16px;color:var(--warn)">● En dev.</div><div class="sc-sub" style="color:var(--warn)">Frontend en cours</div></div>
-    <div class="stat-card"><div class="sc-label">Hébergement</div><div class="sc-val" style="font-size:16px">Namecheap</div><div class="sc-sub">cPanel · PHP · MySQL</div></div>
+  <div class="stat-row" id="dash-stats">
+    <div class="stat-card"><div class="sc-label">Publications</div><div class="sc-val" id="ds-pub">0</div><div class="sc-sub">Articles publiés</div></div>
+    <div class="stat-card"><div class="sc-label">Avis clients</div><div class="sc-val" id="ds-rev">0</div><div class="sc-sub">Témoignages approuvés</div></div>
+    <div class="stat-card"><div class="sc-label">Messages</div><div class="sc-val" id="ds-msg">0</div><div class="sc-sub">Formulaires reçus</div></div>
+    <div class="stat-card"><div class="sc-label">Médias</div><div class="sc-val" id="ds-med">0</div><div class="sc-sub">Fichiers uploadés</div></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
     <div class="panel">
@@ -1088,9 +1163,9 @@ select.inp{cursor:pointer}
     <div class="ph"><div class="ph-title"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>En-tête page Cabinet</div></div>
     <div class="pb">
       <div class="fg">
-        <div class="field"><label class="label">Titre <span class="req">Requis</span></label><input class="inp" value="Qui Sommes-Nous ?"></div>
-        <div class="field"><label class="label">Tag</label><input class="inp" value="Notre Cabinet"></div>
-        <div class="field full"><label class="label">Description</label><textarea class="inp">Une équipe de professionnels dédiés, spécialisés en gestion d'entreprise, finance, comptabilité et gestion des risques.</textarea></div>
+        <div class="field"><label class="label">Titre <span class="req">Requis</span></label><input id="cab-title" class="inp" value="Qui Sommes-Nous ?"></div>
+        <div class="field"><label class="label">Tag</label><input id="cab-tag" class="inp" value="Notre Cabinet"></div>
+        <div class="field full"><label class="label">Description</label><textarea id="cab-desc" class="inp">Une équipe de professionnels dédiés, spécialisés en gestion d'entreprise, finance, comptabilité et gestion des risques.</textarea></div>
       </div>
       <div style="margin-top:16px"><div class="label" style="margin-bottom:8px">Photo principale</div>
         <div class="imgup" onclick="this.querySelector('input').click()">
@@ -1101,16 +1176,19 @@ select.inp{cursor:pointer}
           <img class="imgup-prev">
         </div>
       </div>
+      <div style="margin-top:20px;text-align:right">
+        <button class="btn-save" onclick="saveCabinet()">Sauvegarder</button>
+      </div>
     </div>
   </div>
   <div class="panel">
     <div class="ph"><div class="ph-title"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Statistiques Cabinet</div></div>
     <div class="pb">
       <div class="fg3">
-        <div class="field"><label class="label">Chiffre</label><input class="inp" value="5+"><label class="label" style="margin-top:8px">Libellé</label><input class="inp" value="Pays Servis"></div>
-        <div class="field"><label class="label">Chiffre</label><input class="inp" value="12+"><label class="label" style="margin-top:8px">Libellé</label><input class="inp" value="Secteurs"></div>
-        <div class="field"><label class="label">Chiffre</label><input class="inp" value="96+"><label class="label" style="margin-top:8px">Libellé</label><input class="inp" value="Projets Réalisés"></div>
-        <div class="field"><label class="label">Chiffre</label><input class="inp" value="25+"><label class="label" style="margin-top:8px">Libellé</label><input class="inp" value="Années d'Expérience"></div>
+        <div class="field"><label class="label">Chiffre</label><input id="cab-stat1-val" class="inp" value="5+"><label class="label" style="margin-top:8px">Libellé</label><input id="cab-stat1-lbl" class="inp" value="Pays Servis"></div>
+        <div class="field"><label class="label">Chiffre</label><input id="cab-stat2-val" class="inp" value="12+"><label class="label" style="margin-top:8px">Libellé</label><input id="cab-stat2-lbl" class="inp" value="Secteurs"></div>
+        <div class="field"><label class="label">Chiffre</label><input id="cab-stat3-val" class="inp" value="96+"><label class="label" style="margin-top:8px">Libellé</label><input id="cab-stat3-lbl" class="inp" value="Projets Réalisés"></div>
+        <div class="field"><label class="label">Chiffre</label><input id="cab-stat4-val" class="inp" value="25+"><label class="label" style="margin-top:8px">Libellé</label><input id="cab-stat4-lbl" class="inp" value="Années d'Expérience"></div>
       </div>
     </div>
   </div>
@@ -1122,8 +1200,11 @@ select.inp{cursor:pointer}
     <div class="ph"><div class="ph-title"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>En-tête page Missions</div></div>
     <div class="pb">
       <div class="fg">
-        <div class="field full"><label class="label">Titre</label><input class="inp" value="4 Domaines d'Expertise au Service de Votre Croissance"></div>
-        <div class="field full"><label class="label">Description</label><textarea class="inp">De la création d'entreprise à la gestion des risques, DELEKY'S SARL vous accompagne avec une expertise pluridisciplinaire.</textarea></div>
+        <div class="field full"><label class="label">Titre</label><input id="mis-title" class="inp" value="4 Domaines d'Expertise au Service de Votre Croissance"></div>
+        <div class="field full"><label class="label">Description</label><textarea id="mis-desc" class="inp">De la création d'entreprise à la gestion des risques, DELEKY'S SARL vous accompagne avec une expertise pluridisciplinaire.</textarea></div>
+      </div>
+      <div style="margin-top:20px;text-align:right">
+        <button class="btn-save" onclick="saveMissions()">Sauvegarder</button>
       </div>
     </div>
   </div>
@@ -1137,9 +1218,9 @@ select.inp{cursor:pointer}
     <div class="pb">
       <div class="tab-content on" id="tm1">
         <div class="fg">
-          <div class="field"><label class="label">Titre</label><input class="inp" value="Conseil en Innovation Entrepreneuriale"></div>
-          <div class="field"><label class="label">Lien CTA</label><input class="inp" value="contact.html"></div>
-          <div class="field full"><label class="label">Description</label><textarea class="inp">Accompagnement de la création d'entreprise, recherche de financement et développement stratégique.</textarea></div>
+          <div class="field"><label class="label">Titre</label><input id="mis1-title" class="inp" value="Conseil en Innovation Entrepreneuriale"></div>
+          <div class="field"><label class="label">Lien CTA</label><input id="mis1-link" class="inp" value="contact.html"></div>
+          <div class="field full"><label class="label">Description</label><textarea id="mis1-desc" class="inp">Accompagnement de la création d'entreprise, recherche de financement et développement stratégique.</textarea></div>
         </div>
         <div style="margin-top:14px"><div class="label" style="margin-bottom:8px">Photo</div>
           <div class="imgup" onclick="this.querySelector('input').click()"><input type="file" accept="image/*" onchange="prevImg(this)"><div class="imgup-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="imgup-txt">Changer la photo</div><img class="imgup-prev"></div>
@@ -1147,23 +1228,23 @@ select.inp{cursor:pointer}
       </div>
       <div class="tab-content" id="tm2">
         <div class="fg">
-          <div class="field"><label class="label">Titre</label><input class="inp" value="Comptabilité & Gestion Financière"></div>
-          <div class="field"><label class="label">Lien CTA</label><input class="inp" value="contact.html"></div>
-          <div class="field full"><label class="label">Description</label><textarea class="inp">Tenue de comptabilité SYSCOHADA, déclarations fiscales et analyse financière.</textarea></div>
+          <div class="field"><label class="label">Titre</label><input id="mis2-title" class="inp" value="Comptabilité & Gestion Financière"></div>
+          <div class="field"><label class="label">Lien CTA</label><input id="mis2-link" class="inp" value="contact.html"></div>
+          <div class="field full"><label class="label">Description</label><textarea id="mis2-desc" class="inp">Tenue de comptabilité SYSCOHADA, déclarations fiscales et analyse financière.</textarea></div>
         </div>
       </div>
       <div class="tab-content" id="tm3">
         <div class="fg">
-          <div class="field"><label class="label">Titre</label><input class="inp" value="Gestion des Risques & Data Analytics"></div>
-          <div class="field"><label class="label">Lien CTA</label><input class="inp" value="contact.html"></div>
-          <div class="field full"><label class="label">Description</label><textarea class="inp">Cartographie des risques, audit interne et exploitation des données.</textarea></div>
+          <div class="field"><label class="label">Titre</label><input id="mis3-title" class="inp" value="Gestion des Risques & Data Analytics"></div>
+          <div class="field"><label class="label">Lien CTA</label><input id="mis3-link" class="inp" value="contact.html"></div>
+          <div class="field full"><label class="label">Description</label><textarea id="mis3-desc" class="inp">Cartographie des risques, audit interne et exploitation des données.</textarea></div>
         </div>
       </div>
       <div class="tab-content" id="tm4">
         <div class="fg">
-          <div class="field"><label class="label">Titre</label><input class="inp" value="Conseil & Gestion de la Paie"></div>
-          <div class="field"><label class="label">Lien CTA</label><input class="inp" value="contact.html"></div>
-          <div class="field full"><label class="label">Description</label><textarea class="inp">Traitement des bulletins de paie, gestion RH et formation paie ivoirienne.</textarea></div>
+          <div class="field"><label class="label">Titre</label><input id="mis4-title" class="inp" value="Conseil & Gestion de la Paie"></div>
+          <div class="field"><label class="label">Lien CTA</label><input id="mis4-link" class="inp" value="contact.html"></div>
+          <div class="field full"><label class="label">Description</label><textarea id="mis4-desc" class="inp">Traitement des bulletins de paie, gestion RH et formation paie ivoirienne.</textarea></div>
         </div>
       </div>
     </div>
@@ -1176,12 +1257,15 @@ select.inp{cursor:pointer}
     <div class="ph"><div class="ph-title"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18.06h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.41a16 16 0 006.72 6.72l1.48-1.48a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Informations de contact</div></div>
     <div class="pb">
       <div class="fg">
-        <div class="field"><label class="label">Adresse</label><input class="inp" value="Riviera Golf, Cocody, Abidjan, Côte d'Ivoire"></div>
-        <div class="field"><label class="label">Téléphone principal</label><input class="inp" value="+225 07 00 05 88"></div>
-        <div class="field"><label class="label">Numéro WhatsApp</label><input class="inp" value="+225 11 11 11 11"></div>
-        <div class="field"><label class="label">Email</label><input class="inp" value="delekys@gmail.com"></div>
-        <div class="field"><label class="label">Horaires</label><input class="inp" value="Lun–Ven : 08h00–17h00"></div>
-        <div class="field"><label class="label">Note Google</label><input class="inp" value="4.2★"></div>
+        <div class="field"><label class="label">Adresse</label><input id="con-address" class="inp" value="Riviera Golf, Cocody, Abidjan, Côte d'Ivoire"></div>
+        <div class="field"><label class="label">Téléphone principal</label><input id="con-phone" class="inp" value="+225 07 00 05 88"></div>
+        <div class="field"><label class="label">Numéro WhatsApp</label><input id="con-whatsapp" class="inp" value="+225 11 11 11 11"></div>
+        <div class="field"><label class="label">Email</label><input id="con-email" class="inp" value="delekys@gmail.com"></div>
+        <div class="field"><label class="label">Horaires</label><input id="con-hours" class="inp" value="Lun–Ven : 08h00–17h00"></div>
+        <div class="field"><label class="label">Note Google</label><input id="con-rating" class="inp" value="4.2★"></div>
+      </div>
+      <div style="margin-top:20px;text-align:right">
+        <button class="btn-save" onclick="saveContact(this)">Sauvegarder</button>
       </div>
     </div>
   </div>
@@ -1390,8 +1474,41 @@ select.inp{cursor:pointer}
 </div>
 
 
+<!-- ════ PUBLICATIONS ═══════════════════════════════════ -->
+<div class="page" id="p-publications">
+  <div class="panel">
+    <div class="ph">
+      <div class="ph-title"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16H4a2 2 0 01-2-2V7m0 15h4"/></svg>Gestion des Publications</div>
+      <button class="btn btn-primary btn-sm" onclick="addPub()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter</button>
+    </div>
+    <div class="pb" id="pub-list"></div>
+  </div>
+</div>
+
+<!-- ════ TÉMOIGNAGES ═══════════════════════════════════ -->
+<div class="page" id="p-reviews">
+  <div class="panel">
+    <div class="ph">
+      <div class="ph-title"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Avis & Témoignages</div>
+      <button class="btn btn-primary btn-sm" onclick="addRev()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter</button>
+    </div>
+    <div class="pb" id="rev-list"></div>
+  </div>
+</div>
+
+<!-- ════ MESSAGES ═══════════════════════════════════ -->
+<div class="page" id="p-messages">
+  <div class="panel">
+    <div class="ph">
+      <div class="ph-title"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages reçus</div>
+      <span class="topbar-sub" style="margin:0;font-size:12px" id="msg-count"></span>
+    </div>
+    <div class="pb" id="msg-list"></div>
+  </div>
+</div>
+
     <!-- ══ RESSOURCES ADMIN ══ -->
-    <div class="page-section" id="page-ressources">
+    <div class="page" id="p-ressources">
 
       <!-- DOCUMENTS UTILES -->
         <div class="panel" id="panel-docs">
@@ -2219,7 +2336,7 @@ select.inp{cursor:pointer}
 
 
     <!-- ══ LE CABINET ══ -->
-    <div class="page-section" id="page-cabinet-page">
+    <div class="page" id="p-cabinet-page">
 
       <div class="panel">
         <div class="panel-header">
@@ -2273,7 +2390,7 @@ select.inp{cursor:pointer}
           </button>
         </div>
         <div class="panel-body">
-          <div id="team-list" style="display:flex;flex-direction:column;gap:14px">
+          <div id="team-list-cabinet" style="display:flex;flex-direction:column;gap:14px">
 
             <div style="border:1px solid var(--line);border-radius:var(--r);padding:16px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -2424,29 +2541,46 @@ select.inp{cursor:pointer}
   <span id="toast-msg">Modifications sauvegardées !</span>
 </div>
 
+<script src="storage.js"></script>
+<script src="assets/js/lang.js"></script>
 <script>
 // ── NAVIGATION ──────────────────────────────────────────────
 const pageMap = {
   dashboard:'p-dashboard', home:'p-home', cabinet:'p-cabinet',
   missions:'p-missions', contact:'p-contact', equipe:'p-equipe',
   photos:'p-photos', news:'p-news', design:'p-design',
-  sections:'p-sections', social:'p-social'
+  sections:'p-sections', social:'p-social',
+  publications:'p-publications', reviews:'p-reviews',
+  messages:'p-messages', ressources:'p-ressources',
+  'cabinet-page':'p-cabinet-page'
 };
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function switchLang(lang, btn) {
+  try{ window.delekyLang.switchLang(lang); }catch(e){}
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
 const titles = {
-    'cabinet-page':'Le Cabinet',
   dashboard:'Tableau de bord', home:'Accueil', cabinet:'Le Cabinet',
   missions:'Nos Missions', contact:'Contacts & Infos', equipe:'Équipe',
   photos:'Photos & Médias', news:'Actualités', design:'Couleurs & Design',
-  sections:'Sections visibles', social:'Réseaux Sociaux'
+  sections:'Sections visibles', social:'Réseaux Sociaux',
+  publications:'Publications', reviews:'Témoignages',
+  messages:'Messages', ressources:'Ressources',
+  'cabinet-page':'Le Cabinet (détail)'
 };
 const subs = {
-    'cabinet-page':'Présentation · Équipe · Valeurs · Histoire',
-  dashboard:'Vue d'ensemble', home:'Hero · Stats · Services',
-  cabinet:'Présentation · Stats', missions:'4 domaines d'intervention',
+  dashboard:'Vue d\'ensemble', home:'Hero · Stats · Services',
+  cabinet:'Présentation · Stats', missions:'4 domaines d\'intervention',
   contact:'Téléphone · Adresse · Email', equipe:'Membres · Photos · Bios',
   photos:'Upload et gestion des images', news:'Bandeau défilant',
   design:'Palette de couleurs', sections:'Activer / masquer',
-  social:'Facebook · LinkedIn · etc.'
+  social:'Facebook · LinkedIn · etc.',
+  publications:'Articles · Guides', reviews:'Avis clients',
+  messages:'Formulaires de contact', ressources:'Documents · Calculs',
+  'cabinet-page':'Présentation · Équipe · Valeurs · Histoire'
 };
 
 function go(id, el) {
@@ -2454,14 +2588,24 @@ function go(id, el) {
   document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('on'));
   const pid = pageMap[id];
   if(pid) document.getElementById(pid).classList.add('on');
+  // cabinet-page nests inside p-ressources — show parent, hide other panels
+  if(id === 'cabinet-page') {
+    document.getElementById('p-ressources')?.classList.add('on');
+  }
   if(el) el.classList.add('on');
-  document.getElementById('page-title').textContent = titles[id] || id;
-  document.getElementById('page-sub').textContent = subs[id] ? ' — ' + subs[id] : '';
-  // Scroll to top of content
+  const titleKey = titles[id] || id;
+  const subKey = subs[id] || '';
+  document.getElementById('page-title').textContent = (window.delekyLang && window.delekyLang.currentLang === 'en' && window.delekyLang.t) ? window.delekyLang.t(titleKey) : titleKey;
+  document.getElementById('page-sub').textContent = subKey ? ' — ' + ((window.delekyLang && window.delekyLang.currentLang === 'en' && window.delekyLang.t) ? window.delekyLang.t(subKey) : subKey) : '';
   const main = document.querySelector('.main') || document.querySelector('.content');
   if(main) main.scrollTop = 0;
-  // Init dashboard preview when visiting home
   if(id === 'home') setTimeout(() => { loadDashboard(); renderDashboard(); }, 100);
+  if(id === 'publications') setTimeout(renderPublications, 50);
+  if(id === 'reviews') setTimeout(renderReviews, 50);
+  if(id === 'messages') setTimeout(renderMessages, 50);
+  if(id === 'dashboard') setTimeout(renderDashboardStats, 50);
+  // Close sidebar on mobile
+  if(window.innerWidth <= 768) document.getElementById('sidebar')?.classList.remove('open');
 }
 
 // ── TABS ────────────────────────────────────────────────────
@@ -2525,7 +2669,7 @@ function addNews() {
 
 let _tc = 4;
 function addTeamMember() {
-  const list = document.getElementById('team-list');
+  const list = document.getElementById('team-list-cabinet');
   const d = document.createElement('div');
   d.style.cssText = 'border:1px solid var(--line);border-radius:var(--r);padding:16px';
   d.innerHTML = `
@@ -2769,13 +2913,156 @@ function saveHomeSection6() {
   showToast('Navigation & Footer mis à jour !');
 }
 
+function saveCabinet() {
+  const data = {
+    title: document.getElementById('cab-title')?.value,
+    tag: document.getElementById('cab-tag')?.value,
+    desc: document.getElementById('cab-desc')?.value,
+    stat1: {val: document.getElementById('cab-stat1-val')?.value, lbl: document.getElementById('cab-stat1-lbl')?.value},
+    stat2: {val: document.getElementById('cab-stat2-val')?.value, lbl: document.getElementById('cab-stat2-lbl')?.value},
+    stat3: {val: document.getElementById('cab-stat3-val')?.value, lbl: document.getElementById('cab-stat3-lbl')?.value},
+    stat4: {val: document.getElementById('cab-stat4-val')?.value, lbl: document.getElementById('cab-stat4-lbl')?.value},
+  };
+  try { localStorage.setItem('dlk-cabinet', JSON.stringify(data)); } catch(e){}
+  showToast('Page Cabinet mise à jour !');
+}
+
+function saveContact(btn) {
+  const data = {
+    address:  document.getElementById('con-address')?.value,
+    phone:    document.getElementById('con-phone')?.value,
+    whatsapp: document.getElementById('con-whatsapp')?.value,
+    email:    document.getElementById('con-email')?.value,
+    hours:    document.getElementById('con-hours')?.value,
+    rating:   document.getElementById('con-rating')?.value,
+  };
+  try { localStorage.setItem('dlk-contact', JSON.stringify(data)); } catch(e){}
+  showToast('Informations de contact mises à jour !');
+}
+
+function saveMissions() {
+  const data = {
+    title: document.getElementById('mis-title')?.value,
+    desc: document.getElementById('mis-desc')?.value,
+    mis1: {title: document.getElementById('mis1-title')?.value, link: document.getElementById('mis1-link')?.value, desc: document.getElementById('mis1-desc')?.value},
+    mis2: {title: document.getElementById('mis2-title')?.value, link: document.getElementById('mis2-link')?.value, desc: document.getElementById('mis2-desc')?.value},
+    mis3: {title: document.getElementById('mis3-title')?.value, link: document.getElementById('mis3-link')?.value, desc: document.getElementById('mis3-desc')?.value},
+    mis4: {title: document.getElementById('mis4-title')?.value, link: document.getElementById('mis4-link')?.value, desc: document.getElementById('mis4-desc')?.value},
+  };
+  try { localStorage.setItem('dlk-missions', JSON.stringify(data)); } catch(e){}
+  showToast('Page Missions mise à jour !');
+}
+
 /* ── INIT ── */
 document.addEventListener('DOMContentLoaded', () => {
-  // Charger le dashboard
+  // Auth guard
+  if(typeof window.dlkData !== 'undefined' && !window.dlkData.requireAuth()) return;
   setTimeout(loadDashboard, 100);
+  setTimeout(renderDashboardStats, 200);
 });
 
 
+
+/* ── DASHBOARD LIVE STATS ──────────────────────── */
+function renderDashboardStats() {
+  if(!window.dlkData) return;
+  const c = window.dlkData.getCounts();
+  const set = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  set('ds-pub', c.publications);
+  set('ds-rev', c.reviews);
+  set('ds-msg', c.messages);
+  set('ds-med', c.media);
+}
+
+/* ── PUBLICATIONS MANAGER ──────────────────────── */
+function renderPublications() {
+  const list = document.getElementById('pub-list');
+  if(!list) return;
+  const pubs = window.dlkData ? window.dlkData.getAll('publications') : [];
+  if(!pubs.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--mid)">Aucune publication.</div>';
+    return;
+  }
+  list.innerHTML = pubs.map(p => `
+    <div style="border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:13px;color:var(--txt)">${p.title}</div>
+        <div style="font-size:11px;color:var(--mid);margin-top:3px">${p.category} · ${p.date} · <span style="color:${p.status==='published'?'var(--ok)':'var(--warn)'}">${p.status}</span></div>
+      </div>
+      <button class="btn btn-del btn-sm" onclick="if(confirm('Supprimer ?')){window.dlkData.del('publications','${p.id}');renderPublications();showToast('Publication supprimée');}">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+function addPub() {
+  const title = prompt('Titre de la publication :');
+  if(!title) return;
+  if(window.dlkData) {
+    window.dlkData.create('publications', { title, category:'Article', summary:'', date:new Date().toISOString().slice(0,10), status:'draft', author:'Admin' });
+    renderPublications();
+    showToast('Publication ajoutée !');
+  }
+}
+
+/* ── REVIEWS MANAGER ────────────────────────────── */
+function renderReviews() {
+  const list = document.getElementById('rev-list');
+  if(!list) return;
+  const revs = window.dlkData ? window.dlkData.getAll('reviews') : [];
+  if(!revs.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--mid)">Aucun avis.</div>';
+    return;
+  }
+  list.innerHTML = revs.map(r => `
+    <div style="border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-weight:700;font-size:13px;color:var(--txt)">${r.name}</div>
+        <span style="font-size:11px;background:${r.status==='approved'?'var(--blue-pale)':'#FEF3C7'};color:${r.status==='approved'?'var(--blue)':'#D97706'};padding:2px 8px;border-radius:100px;font-weight:700">${r.status}</span>
+      </div>
+      <div style="font-size:11px;color:var(--mid)">${r.company} · ${r.rating}★ · ${r.date}</div>
+      <div style="font-size:12px;color:var(--txt);margin-top:5px">${r.text}</div>
+    </div>
+  `).join('');
+}
+function addRev() {
+  const name = prompt('Nom du client :');
+  if(!name) return;
+  if(window.dlkData) {
+    window.dlkData.create('reviews', { name, company:'', rating:5, text:'', date:new Date().toISOString().slice(0,10), status:'pending' });
+    renderReviews();
+    showToast('Avis ajouté !');
+  }
+}
+
+/* ── MESSAGES MANAGER ──────────────────────────── */
+function renderMessages() {
+  const list = document.getElementById('msg-list');
+  const cnt = document.getElementById('msg-count');
+  if(!list) return;
+  const msgs = window.dlkData ? window.dlkData.getAll('messages') : [];
+  if(cnt) cnt.textContent = msgs.length + ' message' + (msgs.length>1?'s':'');
+  if(!msgs.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--mid)">Aucun message.</div>';
+    return;
+  }
+  list.innerHTML = msgs.map(m => `
+    <div style="border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;background:${m.read?'#fff':'#EBF6FE'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="font-weight:700;font-size:13px;color:var(--txt)">${m.name}</div>
+        <span style="font-size:10px;color:var(--muted)">${m.date}</span>
+      </div>
+      <div style="font-size:11px;color:var(--mid);margin-bottom:4px">${m.email} · ${m.subject}</div>
+      <div style="font-size:12px;color:var(--txt)">${m.message}</div>
+    </div>
+  `).join('');
+}
+
+/* ── LOGOUT ────────────────────────────────────── */
+function doLogout() {
+  if(window.dlkData) window.dlkData.logout();
+  window.location.href = 'login.html';
+}
 
 /* ══════════════════════════════════════════════
    TICKER MANAGER

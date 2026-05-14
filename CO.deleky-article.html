@@ -27,7 +27,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--ff);background:var(--white);color:var(--black);line-height:1.75;min-height:100vh}
+body{font-family:var(--ff);background:var(--white);color:var(--black);line-height:1.75;min-height:100vh;text-rendering:optimizeLegibility}
 a{text-decoration:none;color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit}
@@ -45,6 +45,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);backdrop-f
 .drop a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;color:var(--gray-700);transition:background .2s}
 .drop a:hover{background:var(--gray-50)}
 .drop-icon{width:36px;height:36px;border-radius:14px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lang-switch{display:flex;align-items:center;gap:2px;background:var(--gray-100);border-radius:8px;padding:3px;flex-shrink:0}
+.lang-btn{font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;border:none;background:transparent;cursor:pointer;color:var(--gray-400);font-family:var(--ff);transition:all .2s;letter-spacing:.04em}
+.lang-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.lang-btn:hover:not(.active){color:var(--gray-600)}
 .breadcrumb{max-width:1200px;margin:0 auto;padding:32px 24px 0;display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--gray-500)}
 .breadcrumb a{color:var(--gray-600)}
 .article-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(26,158,240,.12),rgba(255,255,255,0));padding:48px 24px 38px}
@@ -107,6 +111,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);backdrop-f
       <li><a href="CO.deleky-joinus.html">Nous Rejoindre</a></li>
       <li><a href="CO.deleky-contact.html">Contact</a></li>
     </ul>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('fr', this)">FR</button>
+      <button class="lang-btn" onclick="switchLang('en', this)">EN</button>
+    </div>
   </div>
 </nav>
 <div class="breadcrumb">
@@ -153,6 +161,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);backdrop-f
   </div>
   <div class="related-grid" id="related-grid"></div>
 </section>
+<script src="assets/js/lang.js"></script>
 <script>
 const _ARTS = [
   {"id":100,"cat":"Fiscalité","read":"8 min","date":"15 Jan 2024","author":"Pôle Fiscal","title":"Analyse : Réforme ITS 2024 — Ce que Chaque Employeur Doit Appliquer Dès Maintenant","intro":"Le barème ITS 2024 modifie le calcul de l'impôt sur les traitements et salaires pour toutes les entreprises ivoiriennes. Cette analyse présente les nouvelles tranches, les impacts sur votre masse salariale et les ajustements à mettre en place immédiatement.","img":"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=450&fit=crop&q=80","tags":["ITS","Fiscalité","Paie","2024"],"content":[{"h":"Les nouvelles tranches ITS 2024","p":"Le barème ITS 2024 introduit des modifications dans les tranches d'imposition applicables aux salaires. Les employeurs doivent mettre à jour leurs logiciels de paie et recalculer les bulletins depuis janvier 2024."},{"h":"Impact sur la masse salariale","p":"Selon notre analyse, l'impact moyen sur la masse salariale d'une PME est compris entre 2% et 5% selon la structure des rémunérations. Un audit de vos bulletins des 3 derniers mois est recommandé."},{"h":"Les ajustements à opérer","p":"Mise à jour du logiciel de paie, recalcul des bulletins depuis janvier, régularisation des éventuels trop-perçus ou trop-payés, et communication auprès des salariés concernés."},{"h":"Conclusion","p":"La réforme ITS 2024 nécessite une mise à jour immédiate de vos processus de paie. Notre équipe est disponible pour un audit de conformité de vos bulletins et une mise en conformité dans les meilleurs délais."}]},
@@ -211,6 +220,11 @@ function buildRelated(current) {
       </div>
     </a>
   `).join('');
+}
+
+function switchLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
 }
 
 const id = getQueryId();
